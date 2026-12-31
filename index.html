@@ -455,12 +455,16 @@
 
 </main>
 
+
 <script type="module">
-    import { Fireworks } from
-            'https://cdn.jsdelivr.net/npm/fireworks-js@2.10.8/+esm';
+    import { Fireworks } from 'https://cdn.jsdelivr.net/npm/fireworks-js@2.10.8/+esm';
 
     document.addEventListener('DOMContentLoaded', function () {
         'use strict';
+
+        /* =====================================
+           ELEMENTS
+        ===================================== */
 
         const celebration = document.getElementById('celebration');
         const fireworksContainer = document.getElementById('fireworks');
@@ -468,253 +472,236 @@
         const cursorGlow = document.getElementById('cursorGlow');
         const replayButton = document.getElementById('replayButton');
 
-        if (!celebration || !window.gsap) return;
+        if (!celebration || !fireworksContainer || !window.gsap) {
+            console.warn('Celebration elements or GSAP are missing.');
+            return;
+        }
 
         const gsap = window.gsap;
 
-        const isMobile = window.matchMedia(
-            '(max-width: 600px)'
-        ).matches;
-
-        const reducedMotion = window.matchMedia(
-            '(prefers-reduced-motion: reduce)'
-        ).matches;
+        const isMobile = window.matchMedia('(max-width: 600px)').matches;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
         /* =====================================
            BACKGROUND STARS
         ===================================== */
 
-        const starCount = isMobile ? 22 : 48;
+        if (starsContainer) {
+            const starCount = isMobile ? 22 : 48;
 
-        for (let i = 0; i < starCount; i++) {
-            const star = document.createElement('span');
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('span');
 
-            star.className = 'star';
-            star.style.left = Math.random() * 100 + '%';
-            star.style.top = Math.random() * 100 + '%';
-            star.style.animationDelay = Math.random() * 3 + 's';
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
 
-            starsContainer.appendChild(star);
+                starsContainer.appendChild(star);
+            }
         }
 
         /* =====================================
-           FIREWORKS ENGINE
+           FIREWORKS PRESETS
         ===================================== */
 
-        let fireworks = null;
-        let fireworksPresetTimer = null;
-        let presetIndex = 0;
-
         const fireworkPresets = [
-            // 1. Huge colourful chrysanthemum
+
+            // 1. Massive colourful chrysanthemum-style burst
             {
-                particles: isMobile ? 65 : 110,
+                particles: isMobile ? 55 : 100,
                 explosion: 9,
                 intensity: isMobile ? 38 : 55,
                 flickering: 65,
                 lineStyle: 'round',
-                hue: { min: 0, max: 360 },
-                brightness: { min: 65, max: 100 },
-                decay: { min: 0.012, max: 0.022 }
+
+                hue: {
+                    min: 0,
+                    max: 360
+                },
+
+                brightness: {
+                    min: 65,
+                    max: 100
+                },
+
+                decay: {
+                    min: 0.012,
+                    max: 0.022
+                }
             },
 
-            // 2. Massive golden fireworks
+            // 2. Huge golden fireworks
             {
-                particles: isMobile ? 75 : 130,
+                particles: isMobile ? 65 : 115,
                 explosion: 10,
                 intensity: isMobile ? 45 : 65,
                 flickering: 85,
                 lineStyle: 'round',
-                hue: { min: 35, max: 52 },
-                brightness: { min: 75, max: 100 },
-                decay: { min: 0.009, max: 0.018 }
+
+                hue: {
+                    min: 35,
+                    max: 52
+                },
+
+                brightness: {
+                    min: 75,
+                    max: 100
+                },
+
+                decay: {
+                    min: 0.009,
+                    max: 0.018
+                }
             },
 
-            // 3. Dotted / sparkling silver fireworks
+            // 3. Silver dotted / sparkling fireworks
             {
-                particles: isMobile ? 85 : 145,
+                particles: isMobile ? 70 : 125,
                 explosion: 8,
                 intensity: isMobile ? 40 : 58,
                 flickering: 100,
                 lineStyle: 'square',
-                hue: { min: 42, max: 58 },
-                brightness: { min: 80, max: 100 },
-                decay: { min: 0.018, max: 0.035 }
+
+                hue: {
+                    min: 42,
+                    max: 58
+                },
+
+                brightness: {
+                    min: 80,
+                    max: 100
+                },
+
+                decay: {
+                    min: 0.018,
+                    max: 0.035
+                }
             },
 
-            // 4. Pink and purple peony
+            // 4. Pink and purple fireworks
             {
-                particles: isMobile ? 65 : 115,
+                particles: isMobile ? 55 : 100,
                 explosion: 9,
                 intensity: isMobile ? 42 : 58,
                 flickering: 45,
                 lineStyle: 'round',
-                hue: { min: 285, max: 335 },
-                brightness: { min: 65, max: 100 },
-                decay: { min: 0.015, max: 0.025 }
+
+                hue: {
+                    min: 285,
+                    max: 335
+                },
+
+                brightness: {
+                    min: 65,
+                    max: 100
+                },
+
+                decay: {
+                    min: 0.015,
+                    max: 0.025
+                }
             },
 
-            // 5. Blue and white ring-like burst
+            // 5. Blue and white sparkling fireworks
             {
-                particles: isMobile ? 70 : 120,
+                particles: isMobile ? 60 : 110,
                 explosion: 10,
                 intensity: isMobile ? 42 : 60,
                 flickering: 75,
                 lineStyle: 'square',
-                hue: { min: 185, max: 225 },
-                brightness: { min: 75, max: 100 },
-                decay: { min: 0.012, max: 0.023 }
+
+                hue: {
+                    min: 185,
+                    max: 225
+                },
+
+                brightness: {
+                    min: 75,
+                    max: 100
+                },
+
+                decay: {
+                    min: 0.012,
+                    max: 0.023
+                }
             },
 
             // 6. Rainbow celebration
             {
-                particles: isMobile ? 75 : 125,
+                particles: isMobile ? 65 : 115,
                 explosion: 9,
                 intensity: isMobile ? 45 : 65,
                 flickering: 60,
                 lineStyle: 'round',
-                hue: { min: 0, max: 360 },
-                brightness: { min: 70, max: 100 },
-                decay: { min: 0.012, max: 0.024 }
+
+                hue: {
+                    min: 0,
+                    max: 360
+                },
+
+                brightness: {
+                    min: 70,
+                    max: 100
+                },
+
+                decay: {
+                    min: 0.012,
+                    max: 0.024
+                }
             }
         ];
 
-        // const fireworkPresets = [
-        //
-        //     // 1. Classic colourful fireworks
-        //     {
-        //         particles: isMobile ? 20 : 38,
-        //         explosion: 6,
-        //         intensity: isMobile ? 18 : 27,
-        //         flickering: 45,
-        //         lineStyle: 'round',
-        //         hue: {
-        //             min: 0,
-        //             max: 360
-        //         },
-        //         brightness: {
-        //             min: 55,
-        //             max: 90
-        //         },
-        //         decay: {
-        //             min: 0.015,
-        //             max: 0.025
-        //         }
-        //     },
-        //
-        //     // 2. Large golden bursts
-        //     {
-        //         particles: isMobile ? 24 : 48,
-        //         explosion: 8,
-        //         intensity: isMobile ? 20 : 30,
-        //         flickering: 65,
-        //         lineStyle: 'round',
-        //         hue: {
-        //             min: 35,
-        //             max: 58
-        //         },
-        //         brightness: {
-        //             min: 65,
-        //             max: 100
-        //         },
-        //         decay: {
-        //             min: 0.012,
-        //             max: 0.02
-        //         }
-        //     },
-        //
-        //     // 3. Pink and purple fireworks
-        //     {
-        //         particles: isMobile ? 20 : 38,
-        //         explosion: 5,
-        //         intensity: isMobile ? 22 : 32,
-        //         flickering: 30,
-        //         lineStyle: 'round',
-        //         hue: {
-        //             min: 280,
-        //             max: 340
-        //         },
-        //         brightness: {
-        //             min: 60,
-        //             max: 95
-        //         },
-        //         decay: {
-        //             min: 0.02,
-        //             max: 0.035
-        //         }
-        //     },
-        //
-        //     // 4. Silver and white sparkling fireworks
-        //     {
-        //         particles: isMobile ? 26 : 46,
-        //         explosion: 7,
-        //         intensity: isMobile ? 18 : 28,
-        //         flickering: 85,
-        //         lineStyle: 'square',
-        //         hue: {
-        //             min: 180,
-        //             max: 220
-        //         },
-        //         brightness: {
-        //             min: 75,
-        //             max: 100
-        //         },
-        //         decay: {
-        //             min: 0.012,
-        //             max: 0.022
-        //         }
-        //     },
-        //
-        //     // 5. Bright rainbow fireworks
-        //     {
-        //         particles: isMobile ? 22 : 42,
-        //         explosion: 6,
-        //         intensity: isMobile ? 20 : 30,
-        //         flickering: 55,
-        //         lineStyle: 'round',
-        //         hue: {
-        //             min: 0,
-        //             max: 360
-        //         },
-        //         brightness: {
-        //             min: 65,
-        //             max: 100
-        //         },
-        //         decay: {
-        //             min: 0.013,
-        //             max: 0.024
-        //         }
-        //     }
-        // ];
-
-
+        /* =====================================
+           BASE FIREWORK SETTINGS
+        ===================================== */
 
         const baseFireworkOptions = {
             autoresize: true,
+            opacity: 0.95,
 
-            opacity: 0.85,
-
-            acceleration: 1.04,
+            acceleration: 1.06,
             friction: 0.96,
-            gravity: 1.45,
+            gravity: 1.35,
 
-            traceLength: isMobile ? 3 : 5,
-            traceSpeed: 11,
+            particles: isMobile ? 55 : 100,
+
+            traceLength: isMobile ? 4 : 7,
+            traceSpeed: 12,
+
+            explosion: 9,
+            intensity: isMobile ? 38 : 55,
+            flickering: 70,
+
+            lineStyle: 'round',
 
             lineWidth: {
                 explosion: {
                     min: 1,
-                    max: isMobile ? 2 : 3
+                    max: isMobile ? 3 : 4
                 },
+
                 trace: {
                     min: 1,
                     max: 2
                 }
             },
 
+            brightness: {
+                min: 65,
+                max: 100
+            },
+
+            decay: {
+                min: 0.012,
+                max: 0.025
+            },
+
+            // Automatic rocket launch frequency
             delay: {
-                min: isMobile ? 350 : 220,
-                max: isMobile ? 850 : 650
+                min: isMobile ? 180 : 100,
+                max: isMobile ? 450 : 300
             },
 
             rocketsPoint: {
@@ -733,22 +720,70 @@
             }
         };
 
+        /* =====================================
+           FIREWORKS ENGINE
+        ===================================== */
+
+        let fireworks = null;
+        let fireworksPresetTimer = null;
+        let massiveBurstTimer = null;
+        let presetIndex = 0;
+        let launchCycle = 0;
+
+        function createFireworks() {
+            if (fireworks || reducedMotion) return;
+
+            fireworks = new Fireworks(
+                fireworksContainer,
+                {
+                    ...baseFireworkOptions,
+                    ...fireworkPresets[0]
+                }
+            );
+
+            fireworks.start();
+        }
+
+        function launchMassiveBurst() {
+            if (!fireworks) return;
+
+            // Extra-large explosion
+            fireworks.updateOptions({
+                particles: isMobile ? 90 : 155,
+                explosion: 12,
+                intensity: isMobile ? 55 : 75,
+                flickering: 90,
+                lineStyle: 'round',
+
+                brightness: {
+                    min: 80,
+                    max: 100
+                },
+
+                decay: {
+                    min: 0.01,
+                    max: 0.02
+                }
+            });
+
+            // Multiple rockets together
+            fireworks.launch(isMobile ? 3 : 5);
+
+            // Restore the current visual preset
+            massiveBurstTimer = window.setTimeout(function () {
+                if (!fireworks) return;
+
+                fireworks.updateOptions(
+                    fireworkPresets[presetIndex]
+                );
+            }, 1200);
+        }
+
         function startFireworks() {
             if (reducedMotion) return;
 
-            if (!fireworks) {
-                fireworks = new Fireworks(
-                    fireworksContainer,
-                    {
-                        ...baseFireworkOptions,
-                        ...fireworkPresets[0]
-                    }
-                );
-            }
+            createFireworks();
 
-            fireworks.start();
-
-            // Change the visual style periodically.
             if (fireworksPresetTimer) {
                 clearInterval(fireworksPresetTimer);
             }
@@ -756,6 +791,9 @@
             fireworksPresetTimer = window.setInterval(function () {
                 if (!fireworks) return;
 
+                launchCycle++;
+
+                // Rotate visual styles
                 presetIndex =
                     (presetIndex + 1) % fireworkPresets.length;
 
@@ -763,27 +801,42 @@
                     fireworkPresets[presetIndex]
                 );
 
-                // Vary the number of rockets launched.
+                // Regular additional launches
                 const launchCount = isMobile
-                    ? (Math.random() > 0.7 ? 2 : 1)
-                    : (Math.random() > 0.45 ? 3 : 2);
+                    ? (Math.random() > 0.65 ? 3 : 2)
+                    : (Math.random() > 0.4 ? 5 : 3);
 
                 fireworks.launch(launchCount);
 
-            }, isMobile ? 1500 : 1050);
+                // Occasional massive explosion
+                if (launchCycle % (isMobile ? 7 : 5) === 0) {
+                    launchMassiveBurst();
+                }
+
+            }, isMobile ? 1100 : 750);
         }
 
-        // Start immediately.
+        // Start fireworks immediately
         startFireworks();
 
         /* =====================================
            INTRO ANIMATION
         ===================================== */
 
-        function playIntro() {
-            const intro = gsap.timeline();
+        let introTimeline = null;
 
-            intro
+        function playIntro() {
+            if (introTimeline) {
+                introTimeline.kill();
+            }
+
+            gsap.killTweensOf(
+                '.eyebrow, .love-message, .tap-hint, .year-decoration, .main-title span'
+            );
+
+            introTimeline = gsap.timeline();
+
+            introTimeline
                 .set(
                     '.eyebrow, .love-message, .tap-hint',
                     {
@@ -870,12 +923,13 @@
         playIntro();
 
         /* =====================================
-           YEAR DECORATION SUBTLE GLOW
+           YEAR DECORATION GLOW
         ===================================== */
 
         gsap.to('.decoration-star', {
             textShadow:
                 '0 0 12px rgba(255,217,138,.95), 0 0 30px rgba(255,180,100,.7)',
+
             duration: 1.5,
             repeat: -1,
             yoyo: true,
@@ -886,12 +940,7 @@
            SMOOTH CURSOR GLOW
         ===================================== */
 
-        const hasFinePointer = window.matchMedia(
-            '(hover: hover) and (pointer: fine)'
-        ).matches;
-
-        if (hasFinePointer && !reducedMotion) {
-
+        if (cursorGlow && hasFinePointer && !reducedMotion) {
             gsap.set(cursorGlow, {
                 xPercent: -50,
                 yPercent: -50
@@ -922,16 +971,13 @@
                 { passive: true }
             );
 
-            celebration.addEventListener(
-                'pointerleave',
-                function () {
-                    gsap.to(cursorGlow, {
-                        opacity: 0,
-                        duration: 0.25,
-                        overwrite: 'auto'
-                    });
-                }
-            );
+            celebration.addEventListener('pointerleave', function () {
+                gsap.to(cursorGlow, {
+                    opacity: 0,
+                    duration: 0.25,
+                    overwrite: 'auto'
+                });
+            });
         }
 
         /* =====================================
@@ -1021,7 +1067,6 @@
         function handlePointerMove(event) {
             const now = performance.now();
 
-            // Limit particle creation for mobile performance.
             const interval = isMobile ? 100 : 65;
 
             if (now - lastHeartTime < interval) return;
@@ -1049,29 +1094,34 @@
         );
 
         /* =====================================
-           REPLAY
+           REPLAY BUTTON
         ===================================== */
 
-        replayButton.addEventListener('click', function () {
-            playIntro();
+        if (replayButton) {
+            replayButton.addEventListener('click', function () {
+                playIntro();
 
-            if (fireworks) {
-                fireworks.clear();
-                fireworks.start();
-            }
+                if (fireworks) {
+                    fireworks.clear();
+                    fireworks.start();
 
-            gsap.fromTo(
-                replayButton,
-                {
-                    scale: 0.94
-                },
-                {
-                    scale: 1,
-                    duration: 0.3,
-                    ease: 'back.out(2)'
+                    // Immediate celebratory burst
+                    fireworks.launch(isMobile ? 3 : 5);
                 }
-            );
-        });
+
+                gsap.fromTo(
+                    replayButton,
+                    {
+                        scale: 0.94
+                    },
+                    {
+                        scale: 1,
+                        duration: 0.3,
+                        ease: 'back.out(2)'
+                    }
+                );
+            });
+        }
 
         /* =====================================
            CLEANUP
@@ -1082,6 +1132,10 @@
                 clearInterval(fireworksPresetTimer);
             }
 
+            if (massiveBurstTimer) {
+                clearTimeout(massiveBurstTimer);
+            }
+
             if (fireworks) {
                 fireworks.stop(true);
             }
@@ -1089,6 +1143,7 @@
 
     });
 </script>
+
 
 </body>
 </html>
