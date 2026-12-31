@@ -1,0 +1,1017 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10091d">
+
+    <title>Happy New Year ❤️</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+
+    <style>
+        :root {
+            --gold: #ffd98a;
+            --pink: #ff83b5;
+            --background: #10091d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--background);
+            color: #fff;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .celebration {
+            position: relative;
+            isolation: isolate;
+            width: 100%;
+            height: 100vh;
+            height: 100svh;
+            min-height: 480px;
+            overflow: hidden;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 30px 18px;
+
+            background:
+                    radial-gradient(
+                            ellipse at 50% 45%,
+                            rgba(100, 40, 100, .28),
+                            transparent 55%
+                    ),
+                    radial-gradient(
+                            ellipse at 50% 100%,
+                            #28102d,
+                            transparent 60%
+                    ),
+                    #10091d;
+        }
+
+        .celebration::before,
+        .celebration::after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: .35;
+            pointer-events: none;
+        }
+
+        .celebration::before {
+            background: #a52d83;
+            top: -100px;
+            left: -100px;
+        }
+
+        .celebration::after {
+            background: #8b5cf6;
+            bottom: -130px;
+            right: -100px;
+        }
+
+        /* =====================================
+           FIREWORKS CANVAS
+        ===================================== */
+
+        #fireworks {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        #stars {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            border-radius: 50%;
+            background: #fff;
+            opacity: .5;
+            animation: twinkle 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle {
+            from {
+                opacity: .15;
+                transform: scale(.7);
+            }
+
+            to {
+                opacity: .8;
+                transform: scale(1.3);
+            }
+        }
+
+        /* =====================================
+           MAIN CONTENT
+        ===================================== */
+
+        .hero {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 680px;
+            text-align: center;
+            padding: 25px 12px;
+            will-change: transform, opacity;
+        }
+
+        .eyebrow {
+            color: #e9c5dc;
+            font-size: 11px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            opacity: 0;
+        }
+
+        /* =====================================
+           YEAR DECORATION
+        ===================================== */
+
+        .year-decoration {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+
+            margin: 24px 0 20px;
+
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        .decoration-line {
+            display: block;
+            width: clamp(45px, 12vw, 90px);
+            height: 1px;
+
+            background: linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(255, 217, 138, .85)
+            );
+
+            transform-origin: center;
+        }
+
+        .decoration-line:last-child {
+            background: linear-gradient(
+                    90deg,
+                    rgba(255, 217, 138, .85),
+                    transparent
+            );
+        }
+
+        .decoration-star {
+            display: inline-block;
+            color: #ffe5a8;
+            font-size: 19px;
+            line-height: 1;
+
+            text-shadow:
+                    0 0 8px rgba(255, 217, 138, .8),
+                    0 0 22px rgba(255, 180, 100, .5);
+        }
+
+        /* =====================================
+           HAPPY NEW YEAR TYPOGRAPHY
+        ===================================== */
+
+        .main-title {
+            font-family: 'Great Vibes', cursive;
+            font-weight: 400;
+            font-size: clamp(60px, 10vw, 96px);
+            line-height: 1;
+            letter-spacing: -1px;
+
+            color: var(--gold);
+
+            text-shadow:
+                    0 0 15px rgba(255, 217, 138, .2),
+                    0 0 40px rgba(255, 151, 194, .18);
+        }
+
+        .main-title span {
+            display: block;
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        .love-message {
+            margin-top: 25px;
+            font-size: clamp(17px, 3.5vw, 23px);
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: #fce8f2;
+            opacity: 0;
+        }
+
+        .love-message .heart {
+            display: inline-block;
+            color: #ff6d9f;
+            font-size: 1.1em;
+            margin: 0 5px;
+
+            text-shadow:
+                    0 0 15px rgba(255, 70, 140, .7);
+        }
+
+        .tap-hint {
+            margin-top: 38px;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: rgba(255, 255, 255, .5);
+            text-transform: uppercase;
+            opacity: 0;
+        }
+
+        /* =====================================
+           CURSOR GLOW
+        ===================================== */
+
+        .cursor-glow {
+            position: fixed;
+            z-index: 1;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            pointer-events: none;
+
+            background: radial-gradient(
+                    circle,
+                    rgba(255, 130, 180, .13),
+                    rgba(255, 130, 180, 0) 70%
+            );
+
+            transform: translate(-50%, -50%);
+            left: 0;
+            top: 0;
+            opacity: 0;
+            will-change: transform;
+        }
+
+        /* =====================================
+           HEART PARTICLES
+        ===================================== */
+
+        .love-particle {
+            position: fixed;
+            z-index: 10;
+            left: 0;
+            top: 0;
+
+            pointer-events: none;
+
+            font-family: Arial, sans-serif;
+            font-size: 22px;
+            line-height: 1;
+            font-weight: 400;
+
+            will-change: transform, opacity;
+
+            text-shadow: 0 0 10px currentColor;
+
+            contain: layout style;
+        }
+
+        /* =====================================
+           REPLAY BUTTON
+        ===================================== */
+
+        .replay-button {
+            position: absolute;
+            z-index: 5;
+
+            bottom: max(25px, env(safe-area-inset-bottom));
+            left: 50%;
+            transform: translateX(-50%);
+
+            border: 1px solid rgba(255, 255, 255, .22);
+            border-radius: 30px;
+
+            background: rgba(255, 255, 255, .07);
+            color: rgba(255, 255, 255, .8);
+
+            padding: 10px 20px;
+
+            font: inherit;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+
+            transition:
+                    background .2s ease,
+                    border-color .2s ease;
+        }
+
+        .replay-button:active {
+            background: rgba(255, 255, 255, .16);
+        }
+
+        /* =====================================
+           MOBILE RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 600px) {
+            .celebration {
+                padding: 25px 15px;
+                min-height: 480px;
+            }
+
+            .hero {
+                padding: 15px 5px;
+            }
+
+            .eyebrow {
+                font-size: 9px;
+                letter-spacing: 3px;
+                margin-bottom: 16px;
+            }
+
+            .year-decoration {
+                gap: 12px;
+                margin: 20px 0 17px;
+            }
+
+            .decoration-star {
+                font-size: 17px;
+            }
+
+            .main-title {
+                font-size: clamp(57px, 15vw, 76px);
+                line-height: 1.04;
+            }
+
+            .love-message {
+                margin-top: 22px;
+                font-size: 17px;
+                letter-spacing: 1px;
+            }
+
+            .tap-hint {
+                margin-top: 30px;
+                font-size: 9px;
+                letter-spacing: 2px;
+            }
+
+            .cursor-glow {
+                display: none;
+            }
+
+            .replay-button {
+                bottom: max(22px, env(safe-area-inset-bottom));
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .star {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="celebration" id="celebration">
+
+    <div id="fireworks"></div>
+
+    <div id="stars"></div>
+
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <section class="hero" id="hero">
+
+        <p class="eyebrow">
+            A new beginning · 2027
+        </p>
+
+        <div class="year-decoration">
+            <span class="decoration-line"></span>
+            <span class="decoration-star">✦</span>
+            <span class="decoration-line"></span>
+        </div>
+
+        <h1 class="main-title">
+            <span class="title-happy">Happy</span>
+            <span class="title-new">New</span>
+            <span class="title-year">Year</span>
+        </h1>
+
+        <p class="love-message">
+            Foyez <span class="heart">❤️</span> Taslima
+        </p>
+
+        <p class="tap-hint">
+            Move or touch to scatter love
+        </p>
+
+    </section>
+
+    <button class="replay-button" id="replayButton" type="button">
+        REPLAY ✨
+    </button>
+
+</main>
+
+<script type="module">
+    import { Fireworks } from
+            'https://cdn.jsdelivr.net/npm/fireworks-js@2.10.8/+esm';
+
+    document.addEventListener('DOMContentLoaded', function () {
+        'use strict';
+
+        const celebration = document.getElementById('celebration');
+        const fireworksContainer = document.getElementById('fireworks');
+        const starsContainer = document.getElementById('stars');
+        const cursorGlow = document.getElementById('cursorGlow');
+        const replayButton = document.getElementById('replayButton');
+
+        if (!celebration || !window.gsap) return;
+
+        const gsap = window.gsap;
+
+        const isMobile = window.matchMedia(
+            '(max-width: 600px)'
+        ).matches;
+
+        const reducedMotion = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        ).matches;
+
+        /* =====================================
+           BACKGROUND STARS
+        ===================================== */
+
+        const starCount = isMobile ? 22 : 48;
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('span');
+
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+
+            starsContainer.appendChild(star);
+        }
+
+        /* =====================================
+           FIREWORKS ENGINE
+        ===================================== */
+
+        let fireworks = null;
+        let fireworksPresetTimer = null;
+        let presetIndex = 0;
+
+        const fireworkPresets = [
+
+            // 1. Classic colourful fireworks
+            {
+                particles: isMobile ? 20 : 38,
+                explosion: 6,
+                intensity: isMobile ? 18 : 27,
+                flickering: 45,
+                lineStyle: 'round',
+                hue: {
+                    min: 0,
+                    max: 360
+                },
+                brightness: {
+                    min: 55,
+                    max: 90
+                },
+                decay: {
+                    min: 0.015,
+                    max: 0.025
+                }
+            },
+
+            // 2. Large golden bursts
+            {
+                particles: isMobile ? 24 : 48,
+                explosion: 8,
+                intensity: isMobile ? 20 : 30,
+                flickering: 65,
+                lineStyle: 'round',
+                hue: {
+                    min: 35,
+                    max: 58
+                },
+                brightness: {
+                    min: 65,
+                    max: 100
+                },
+                decay: {
+                    min: 0.012,
+                    max: 0.02
+                }
+            },
+
+            // 3. Pink and purple fireworks
+            {
+                particles: isMobile ? 20 : 38,
+                explosion: 5,
+                intensity: isMobile ? 22 : 32,
+                flickering: 30,
+                lineStyle: 'round',
+                hue: {
+                    min: 280,
+                    max: 340
+                },
+                brightness: {
+                    min: 60,
+                    max: 95
+                },
+                decay: {
+                    min: 0.02,
+                    max: 0.035
+                }
+            },
+
+            // 4. Silver and white sparkling fireworks
+            {
+                particles: isMobile ? 26 : 46,
+                explosion: 7,
+                intensity: isMobile ? 18 : 28,
+                flickering: 85,
+                lineStyle: 'square',
+                hue: {
+                    min: 180,
+                    max: 220
+                },
+                brightness: {
+                    min: 75,
+                    max: 100
+                },
+                decay: {
+                    min: 0.012,
+                    max: 0.022
+                }
+            },
+
+            // 5. Bright rainbow fireworks
+            {
+                particles: isMobile ? 22 : 42,
+                explosion: 6,
+                intensity: isMobile ? 20 : 30,
+                flickering: 55,
+                lineStyle: 'round',
+                hue: {
+                    min: 0,
+                    max: 360
+                },
+                brightness: {
+                    min: 65,
+                    max: 100
+                },
+                decay: {
+                    min: 0.013,
+                    max: 0.024
+                }
+            }
+        ];
+
+        const baseFireworkOptions = {
+            autoresize: true,
+
+            opacity: 0.85,
+
+            acceleration: 1.04,
+            friction: 0.96,
+            gravity: 1.45,
+
+            traceLength: isMobile ? 3 : 5,
+            traceSpeed: 11,
+
+            lineWidth: {
+                explosion: {
+                    min: 1,
+                    max: isMobile ? 2 : 3
+                },
+                trace: {
+                    min: 1,
+                    max: 2
+                }
+            },
+
+            delay: {
+                min: isMobile ? 350 : 220,
+                max: isMobile ? 850 : 650
+            },
+
+            rocketsPoint: {
+                min: 8,
+                max: 92
+            },
+
+            mouse: {
+                click: false,
+                move: false,
+                max: 1
+            },
+
+            sound: {
+                enabled: false
+            }
+        };
+
+        function startFireworks() {
+            if (reducedMotion) return;
+
+            if (!fireworks) {
+                fireworks = new Fireworks(
+                    fireworksContainer,
+                    {
+                        ...baseFireworkOptions,
+                        ...fireworkPresets[0]
+                    }
+                );
+            }
+
+            fireworks.start();
+
+            // Change the visual style periodically.
+            if (fireworksPresetTimer) {
+                clearInterval(fireworksPresetTimer);
+            }
+
+            fireworksPresetTimer = window.setInterval(function () {
+                if (!fireworks) return;
+
+                presetIndex =
+                    (presetIndex + 1) % fireworkPresets.length;
+
+                fireworks.updateOptions(
+                    fireworkPresets[presetIndex]
+                );
+
+                // Vary the number of rockets launched.
+                const launchCount = isMobile
+                    ? (Math.random() > 0.7 ? 2 : 1)
+                    : (Math.random() > 0.45 ? 3 : 2);
+
+                fireworks.launch(launchCount);
+
+            }, isMobile ? 1500 : 1050);
+        }
+
+        // Start immediately.
+        startFireworks();
+
+        /* =====================================
+           INTRO ANIMATION
+        ===================================== */
+
+        function playIntro() {
+            const intro = gsap.timeline();
+
+            intro
+                .set(
+                    '.eyebrow, .love-message, .tap-hint',
+                    {
+                        opacity: 0,
+                        y: 10
+                    }
+                )
+
+                .set('.year-decoration', {
+                    opacity: 0,
+                    y: 8
+                })
+
+                .set('.main-title span', {
+                    opacity: 0,
+                    y: 15
+                })
+
+                .to('.eyebrow', {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.4,
+                    ease: 'power2.out'
+                })
+
+                .to('.year-decoration', {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.45,
+                    ease: 'power3.out'
+                }, '-=0.15')
+
+                .from('.decoration-line', {
+                    scaleX: 0,
+                    duration: 0.65,
+                    stagger: 0.12,
+                    ease: 'power3.out'
+                }, '<')
+
+                .from('.decoration-star', {
+                    scale: 0,
+                    rotation: -90,
+                    duration: 0.5,
+                    ease: 'back.out(2)'
+                }, '<')
+
+                .to('.main-title span', {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.55,
+                    stagger: 0.1,
+                    ease: 'power3.out'
+                }, '-=0.1')
+
+                .to('.love-message', {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.45,
+                    ease: 'power2.out'
+                }, '-=0.15')
+
+                .to('.tap-hint', {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.35
+                }, '-=0.1');
+
+            gsap.fromTo(
+                '.heart',
+                {
+                    scale: 0.9
+                },
+                {
+                    scale: 1.15,
+                    duration: 0.75,
+                    repeat: -1,
+                    yoyo: true,
+                    ease: 'sine.inOut',
+                    transformOrigin: 'center'
+                }
+            );
+        }
+
+        playIntro();
+
+        /* =====================================
+           YEAR DECORATION SUBTLE GLOW
+        ===================================== */
+
+        gsap.to('.decoration-star', {
+            textShadow:
+                '0 0 12px rgba(255,217,138,.95), 0 0 30px rgba(255,180,100,.7)',
+            duration: 1.5,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut'
+        });
+
+        /* =====================================
+           SMOOTH CURSOR GLOW
+        ===================================== */
+
+        const hasFinePointer = window.matchMedia(
+            '(hover: hover) and (pointer: fine)'
+        ).matches;
+
+        if (hasFinePointer && !reducedMotion) {
+
+            gsap.set(cursorGlow, {
+                xPercent: -50,
+                yPercent: -50
+            });
+
+            const moveX = gsap.quickTo(cursorGlow, 'x', {
+                duration: 0.35,
+                ease: 'power3.out'
+            });
+
+            const moveY = gsap.quickTo(cursorGlow, 'y', {
+                duration: 0.35,
+                ease: 'power3.out'
+            });
+
+            celebration.addEventListener(
+                'pointermove',
+                function (event) {
+                    moveX(event.clientX);
+                    moveY(event.clientY);
+
+                    gsap.to(cursorGlow, {
+                        opacity: 1,
+                        duration: 0.2,
+                        overwrite: 'auto'
+                    });
+                },
+                { passive: true }
+            );
+
+            celebration.addEventListener(
+                'pointerleave',
+                function () {
+                    gsap.to(cursorGlow, {
+                        opacity: 0,
+                        duration: 0.25,
+                        overwrite: 'auto'
+                    });
+                }
+            );
+        }
+
+        /* =====================================
+           HEART FIREWORKS ON POINTER MOVEMENT
+        ===================================== */
+
+        const heartColors = [
+            '#ff6d9f',
+            '#ffb6d0',
+            '#ffd98a',
+            '#ffffff',
+            '#d9a7ff'
+        ];
+
+        let lastHeartTime = 0;
+        let lastX = 0;
+        let lastY = 0;
+
+        function createHeartBurst(x, y, amount = 5) {
+            if (reducedMotion) return;
+
+            for (let i = 0; i < amount; i++) {
+                const particle = document.createElement('span');
+
+                particle.className = 'love-particle';
+
+                particle.textContent =
+                    Math.random() > 0.48 ? '♥' : '♡';
+
+                const color = heartColors[
+                    Math.floor(Math.random() * heartColors.length)
+                    ];
+
+                particle.style.color = color;
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+
+                document.body.appendChild(particle);
+
+                const angle =
+                    (Math.PI * 2 * i / amount) +
+                    (Math.random() * 0.45);
+
+                const distance =
+                    (isMobile ? 28 : 38) +
+                    Math.random() * (isMobile ? 35 : 55);
+
+                const destinationX = Math.cos(angle) * distance;
+                const destinationY = Math.sin(angle) * distance;
+
+                const size = 0.7 + Math.random() * 0.65;
+
+                gsap.fromTo(
+                    particle,
+                    {
+                        x: 0,
+                        y: 0,
+                        scale: 0.3,
+                        opacity: 0
+                    },
+                    {
+                        x: destinationX,
+                        y: destinationY,
+                        scale: size,
+                        opacity: 1,
+                        duration: 0.55 + Math.random() * 0.2,
+                        ease: 'power2.out',
+
+                        onComplete: function () {
+                            gsap.to(particle, {
+                                y: destinationY - 25,
+                                opacity: 0,
+                                scale: 0.35,
+                                duration: 0.5,
+                                ease: 'power2.in',
+
+                                onComplete: function () {
+                                    particle.remove();
+                                }
+                            });
+                        }
+                    }
+                );
+            }
+        }
+
+        function handlePointerMove(event) {
+            const now = performance.now();
+
+            // Limit particle creation for mobile performance.
+            const interval = isMobile ? 100 : 65;
+
+            if (now - lastHeartTime < interval) return;
+
+            const dx = event.clientX - lastX;
+            const dy = event.clientY - lastY;
+
+            if (Math.abs(dx) + Math.abs(dy) < 5) return;
+
+            lastHeartTime = now;
+            lastX = event.clientX;
+            lastY = event.clientY;
+
+            createHeartBurst(
+                event.clientX,
+                event.clientY,
+                isMobile ? 3 : 5
+            );
+        }
+
+        celebration.addEventListener(
+            'pointermove',
+            handlePointerMove,
+            { passive: true }
+        );
+
+        /* =====================================
+           REPLAY
+        ===================================== */
+
+        replayButton.addEventListener('click', function () {
+            playIntro();
+
+            if (fireworks) {
+                fireworks.clear();
+                fireworks.start();
+            }
+
+            gsap.fromTo(
+                replayButton,
+                {
+                    scale: 0.94
+                },
+                {
+                    scale: 1,
+                    duration: 0.3,
+                    ease: 'back.out(2)'
+                }
+            );
+        });
+
+        /* =====================================
+           CLEANUP
+        ===================================== */
+
+        window.addEventListener('pagehide', function () {
+            if (fireworksPresetTimer) {
+                clearInterval(fireworksPresetTimer);
+            }
+
+            if (fireworks) {
+                fireworks.stop(true);
+            }
+        });
+
+    });
+</script>
+
+</body>
+</html>

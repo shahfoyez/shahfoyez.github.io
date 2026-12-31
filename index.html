@@ -384,7 +384,7 @@
 
             .love-message {
                 margin-top: 22px;
-                font-size: 48px;
+                font-size: 40px;
                 letter-spacing: 1px;
             }
 
@@ -510,7 +510,7 @@
 
             // 1. Massive colourful chrysanthemum-style burst
             {
-                particles: isMobile ? 55 : 100,
+                particles: isMobile ? 45 : 60,
                 explosion: 9,
                 intensity: isMobile ? 38 : 55,
                 flickering: 65,
@@ -534,7 +534,7 @@
 
             // 2. Huge golden fireworks
             {
-                particles: isMobile ? 65 : 115,
+                particles: isMobile ? 55 : 75,
                 explosion: 10,
                 intensity: isMobile ? 45 : 65,
                 flickering: 85,
@@ -558,8 +558,8 @@
 
             // 3. Silver dotted / sparkling fireworks
             {
-                particles: isMobile ? 70 : 125,
-                explosion: 8,
+                particles: isMobile ? 60 : 85,
+                explosion: 1,
                 intensity: isMobile ? 40 : 58,
                 flickering: 100,
                 lineStyle: 'square',
@@ -582,7 +582,7 @@
 
             // 4. Pink and purple fireworks
             {
-                particles: isMobile ? 55 : 100,
+                particles: isMobile ? 45 : 60,
                 explosion: 9,
                 intensity: isMobile ? 42 : 58,
                 flickering: 45,
@@ -606,8 +606,8 @@
 
             // 5. Blue and white sparkling fireworks
             {
-                particles: isMobile ? 60 : 110,
-                explosion: 10,
+                particles: isMobile ? 50 : 70,
+                explosion: 5,
                 intensity: isMobile ? 42 : 60,
                 flickering: 75,
                 lineStyle: 'square',
@@ -630,7 +630,7 @@
 
             // 6. Rainbow celebration
             {
-                particles: isMobile ? 65 : 115,
+                particles: isMobile ? 55 : 75,
                 explosion: 9,
                 intensity: isMobile ? 45 : 65,
                 flickering: 60,
@@ -661,11 +661,11 @@
             autoresize: true,
             opacity: 0.95,
 
-            acceleration: 1.06,
+            acceleration: 1.03,
             friction: 0.96,
-            gravity: 1.35,
+            gravity: 1.5,
 
-            particles: isMobile ? 55 : 100,
+            particles: isMobile ? 45 : 60,
 
             traceLength: isMobile ? 4 : 7,
             traceSpeed: 12,
@@ -716,7 +716,7 @@
             },
 
             sound: {
-                enabled: false
+                enabled: true
             }
         };
 
@@ -749,7 +749,7 @@
 
             // Extra-large explosion
             fireworks.updateOptions({
-                particles: isMobile ? 90 : 155,
+                particles: isMobile ? 80 : 155,
                 explosion: 12,
                 intensity: isMobile ? 55 : 75,
                 flickering: 90,
@@ -767,7 +767,7 @@
             });
 
             // Multiple rockets together
-            fireworks.launch(isMobile ? 3 : 5);
+            fireworks.launch(isMobile ? 2 : 1);
 
             // Restore the current visual preset
             massiveBurstTimer = window.setTimeout(function () {
@@ -803,13 +803,13 @@
 
                 // Regular additional launches
                 const launchCount = isMobile
-                    ? (Math.random() > 0.65 ? 3 : 2)
-                    : (Math.random() > 0.4 ? 5 : 3);
+                    ? (Math.random() > 0.65 ? 2 : 1)
+                    : (Math.random() > 0.4 ? 2 : 1);
 
                 fireworks.launch(launchCount);
 
                 // Occasional massive explosion
-                if (launchCycle % (isMobile ? 7 : 5) === 0) {
+                if (launchCycle % (isMobile ? 3 : 1) === 0) {
                     launchMassiveBurst();
                 }
 
