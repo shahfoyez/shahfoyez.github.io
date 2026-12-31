@@ -506,112 +506,188 @@
         let presetIndex = 0;
 
         const fireworkPresets = [
-
-            // 1. Classic colourful fireworks
+            // 1. Huge colourful chrysanthemum
             {
-                particles: isMobile ? 20 : 38,
-                explosion: 6,
-                intensity: isMobile ? 18 : 27,
-                flickering: 45,
-                lineStyle: 'round',
-                hue: {
-                    min: 0,
-                    max: 360
-                },
-                brightness: {
-                    min: 55,
-                    max: 90
-                },
-                decay: {
-                    min: 0.015,
-                    max: 0.025
-                }
-            },
-
-            // 2. Large golden bursts
-            {
-                particles: isMobile ? 24 : 48,
-                explosion: 8,
-                intensity: isMobile ? 20 : 30,
+                particles: isMobile ? 65 : 110,
+                explosion: 9,
+                intensity: isMobile ? 38 : 55,
                 flickering: 65,
                 lineStyle: 'round',
-                hue: {
-                    min: 35,
-                    max: 58
-                },
-                brightness: {
-                    min: 65,
-                    max: 100
-                },
-                decay: {
-                    min: 0.012,
-                    max: 0.02
-                }
+                hue: { min: 0, max: 360 },
+                brightness: { min: 65, max: 100 },
+                decay: { min: 0.012, max: 0.022 }
             },
 
-            // 3. Pink and purple fireworks
+            // 2. Massive golden fireworks
             {
-                particles: isMobile ? 20 : 38,
-                explosion: 5,
-                intensity: isMobile ? 22 : 32,
-                flickering: 30,
-                lineStyle: 'round',
-                hue: {
-                    min: 280,
-                    max: 340
-                },
-                brightness: {
-                    min: 60,
-                    max: 95
-                },
-                decay: {
-                    min: 0.02,
-                    max: 0.035
-                }
-            },
-
-            // 4. Silver and white sparkling fireworks
-            {
-                particles: isMobile ? 26 : 46,
-                explosion: 7,
-                intensity: isMobile ? 18 : 28,
+                particles: isMobile ? 75 : 130,
+                explosion: 10,
+                intensity: isMobile ? 45 : 65,
                 flickering: 85,
-                lineStyle: 'square',
-                hue: {
-                    min: 180,
-                    max: 220
-                },
-                brightness: {
-                    min: 75,
-                    max: 100
-                },
-                decay: {
-                    min: 0.012,
-                    max: 0.022
-                }
+                lineStyle: 'round',
+                hue: { min: 35, max: 52 },
+                brightness: { min: 75, max: 100 },
+                decay: { min: 0.009, max: 0.018 }
             },
 
-            // 5. Bright rainbow fireworks
+            // 3. Dotted / sparkling silver fireworks
             {
-                particles: isMobile ? 22 : 42,
-                explosion: 6,
-                intensity: isMobile ? 20 : 30,
-                flickering: 55,
+                particles: isMobile ? 85 : 145,
+                explosion: 8,
+                intensity: isMobile ? 40 : 58,
+                flickering: 100,
+                lineStyle: 'square',
+                hue: { min: 42, max: 58 },
+                brightness: { min: 80, max: 100 },
+                decay: { min: 0.018, max: 0.035 }
+            },
+
+            // 4. Pink and purple peony
+            {
+                particles: isMobile ? 65 : 115,
+                explosion: 9,
+                intensity: isMobile ? 42 : 58,
+                flickering: 45,
                 lineStyle: 'round',
-                hue: {
-                    min: 0,
-                    max: 360
-                },
-                brightness: {
-                    min: 65,
-                    max: 100
-                },
-                decay: {
-                    min: 0.013,
-                    max: 0.024
-                }
+                hue: { min: 285, max: 335 },
+                brightness: { min: 65, max: 100 },
+                decay: { min: 0.015, max: 0.025 }
+            },
+
+            // 5. Blue and white ring-like burst
+            {
+                particles: isMobile ? 70 : 120,
+                explosion: 10,
+                intensity: isMobile ? 42 : 60,
+                flickering: 75,
+                lineStyle: 'square',
+                hue: { min: 185, max: 225 },
+                brightness: { min: 75, max: 100 },
+                decay: { min: 0.012, max: 0.023 }
+            },
+
+            // 6. Rainbow celebration
+            {
+                particles: isMobile ? 75 : 125,
+                explosion: 9,
+                intensity: isMobile ? 45 : 65,
+                flickering: 60,
+                lineStyle: 'round',
+                hue: { min: 0, max: 360 },
+                brightness: { min: 70, max: 100 },
+                decay: { min: 0.012, max: 0.024 }
             }
         ];
+
+        // const fireworkPresets = [
+        //
+        //     // 1. Classic colourful fireworks
+        //     {
+        //         particles: isMobile ? 20 : 38,
+        //         explosion: 6,
+        //         intensity: isMobile ? 18 : 27,
+        //         flickering: 45,
+        //         lineStyle: 'round',
+        //         hue: {
+        //             min: 0,
+        //             max: 360
+        //         },
+        //         brightness: {
+        //             min: 55,
+        //             max: 90
+        //         },
+        //         decay: {
+        //             min: 0.015,
+        //             max: 0.025
+        //         }
+        //     },
+        //
+        //     // 2. Large golden bursts
+        //     {
+        //         particles: isMobile ? 24 : 48,
+        //         explosion: 8,
+        //         intensity: isMobile ? 20 : 30,
+        //         flickering: 65,
+        //         lineStyle: 'round',
+        //         hue: {
+        //             min: 35,
+        //             max: 58
+        //         },
+        //         brightness: {
+        //             min: 65,
+        //             max: 100
+        //         },
+        //         decay: {
+        //             min: 0.012,
+        //             max: 0.02
+        //         }
+        //     },
+        //
+        //     // 3. Pink and purple fireworks
+        //     {
+        //         particles: isMobile ? 20 : 38,
+        //         explosion: 5,
+        //         intensity: isMobile ? 22 : 32,
+        //         flickering: 30,
+        //         lineStyle: 'round',
+        //         hue: {
+        //             min: 280,
+        //             max: 340
+        //         },
+        //         brightness: {
+        //             min: 60,
+        //             max: 95
+        //         },
+        //         decay: {
+        //             min: 0.02,
+        //             max: 0.035
+        //         }
+        //     },
+        //
+        //     // 4. Silver and white sparkling fireworks
+        //     {
+        //         particles: isMobile ? 26 : 46,
+        //         explosion: 7,
+        //         intensity: isMobile ? 18 : 28,
+        //         flickering: 85,
+        //         lineStyle: 'square',
+        //         hue: {
+        //             min: 180,
+        //             max: 220
+        //         },
+        //         brightness: {
+        //             min: 75,
+        //             max: 100
+        //         },
+        //         decay: {
+        //             min: 0.012,
+        //             max: 0.022
+        //         }
+        //     },
+        //
+        //     // 5. Bright rainbow fireworks
+        //     {
+        //         particles: isMobile ? 22 : 42,
+        //         explosion: 6,
+        //         intensity: isMobile ? 20 : 30,
+        //         flickering: 55,
+        //         lineStyle: 'round',
+        //         hue: {
+        //             min: 0,
+        //             max: 360
+        //         },
+        //         brightness: {
+        //             min: 65,
+        //             max: 100
+        //         },
+        //         decay: {
+        //             min: 0.013,
+        //             max: 0.024
+        //         }
+        //     }
+        // ];
+
+
 
         const baseFireworkOptions = {
             autoresize: true,
